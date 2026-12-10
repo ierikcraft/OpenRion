@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenRion — Modelos abiertos RionSilicon</title>
+  <meta name="description" content="OpenRion es el proyecto de código abierto de RionAI. Publicamos nuestros propios modelos bajo la familia RionSilicon, empezando por RionSilicon Kryon." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografía limpia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #ffffff;
+      color: #111111;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#111111] antialiased selection:bg-neutral-900 selection:text-white">
+
+  <!-- Navegación -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-neutral-200">
+    <div class="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between gap-4">
+
+      <!-- Nombre del proyecto sin logo -->
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <span class="font-semibold text-[15px] tracking-tight text-neutral-900">OpenRion</span>
+        <span class="text-xs text-neutral-500 hidden sm:inline">Open Source</span>
+      </a>
+
+      <!-- Enlaces -->
+      <nav class="hidden md:flex items-center gap-6 text-[13.5px] text-neutral-600">
+        <a href="#kryon" class="hover:text-neutral-900 transition-colors" data-i18n="nav.kryon">RionSilicon Kryon</a>
+        <a href="#modelos" class="hover:text-neutral-900 transition-colors" data-i18n="nav.models">Modelos</a>
+        <a href="#proyecto" class="hover:text-neutral-900 transition-colors" data-i18n="nav.about">Proyecto</a>
+      </nav>
+
+      <!-- Acciones derecha -->
+      <div class="flex items-center gap-2">
+        <button id="lang-btn" type="button" class="px-2.5 py-1.5 text-xs font-medium text-neutral-600 hover:text-neutral-900 rounded-lg hover:bg-neutral-100 transition-colors">
+          ES
+        </button>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-neutral-900 text-white text-[13px] font-medium hover:bg-neutral-800 transition-colors" data-i18n="nav.github">
+          GitHub
+        </a>
+        <button id="menu-btn" type="button" class="md:hidden p-2 text-neutral-600 hover:text-neutral-900 rounded-lg hover:bg-neutral-100" aria-label="Menú">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil -->
+    <div id="mobile-nav" class="hidden md:hidden border-t border-neutral-200 bg-white px-5 py-3 space-y-2 text-sm text-neutral-700">
+      <a href="#kryon" class="block py-1" data-i18n="nav.kryon">RionSilicon Kryon</a>
+      <a href="#modelos" class="block py-1" data-i18n="nav.models">Modelos</a>
+      <a href="#proyecto" class="block py-1" data-i18n="nav.about">Proyecto</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="max-w-5xl mx-auto px-5 pt-16 sm:pt-24 pb-16">
+      <div class="max-w-2xl">
+        <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.1]" data-i18n="hero.title">
+          Nuestros modelos, en código abierto.
+        </h1>
+        <p class="mt-5 text-base sm:text-[17px] text-neutral-600 leading-relaxed" data-i18n="hero.desc">
+          OpenRion es el proyecto donde publicaremos los modelos propios de RionAI al 100% de código abierto. Todos nuestros modelos abiertos se llamarán RionSilicon, y el primero, RionSilicon Kryon, se está entrenando ahora mismo.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#kryon" class="px-4 py-2.5 rounded-lg bg-neutral-900 text-white text-sm font-medium hover:bg-neutral-800 transition-colors" data-i18n="hero.ctaPrimary">
+            Estado de Kryon
+          </a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg border border-neutral-300 text-neutral-800 text-sm font-medium hover:bg-neutral-50 transition-colors" data-i18n="hero.ctaSecondary">
+            Seguir en GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Vista simple de estado del proyecto -->
+      <div class="mt-14 border border-neutral-200 rounded-xl bg-neutral-50/70 overflow-hidden">
+        <div class="grid grid-cols-1 md:grid-cols-12">
+
+          <!-- Lista lateral -->
+          <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-neutral-200 p-5 bg-white">
+            <p class="text-xs font-medium text-neutral-500 mb-3" data-i18n="preview.sidebarTitle">Familia RionSilicon</p>
+            <div class="space-y-1">
+              <button type="button" data-model="kryon" class="model-switch w-full text-left px-3 py-2 rounded-lg bg-neutral-100 text-neutral-900 text-sm font-medium flex items-center justify-between">
+                <span>RionSilicon Kryon</span>
+                <span class="text-xs text-neutral-500 font-normal">Entrenando</span>
+              </button>
+              <button type="button" data-model="upcoming" class="model-switch w-full text-left px-3 py-2 rounded-lg text-neutral-600 hover:bg-neutral-50 text-sm flex items-center justify-between">
+                <span>Próximos RionSilicon</span>
+                <span class="text-xs text-neutral-400">Planificado</span>
+              </button>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-neutral-200 space-y-2 text-xs text-neutral-600">
+              <div class="flex justify-between">
+                <span>Estado actual</span>
+                <span class="font-mono text-neutral-900">En entrenamiento</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Licencia</span>
+                <span class="font-mono text-neutral-900">100% Open Source</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Publicación</span>
+                <span class="font-mono text-neutral-900">Próximamente</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel de detalle -->
+          <div class="md:col-span-8 p-6 sm:p-8 flex flex-col justify-between bg-neutral-50/50">
+            <div id="preview-content">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-lg font-semibold text-neutral-900">RionSilicon Kryon</h2>
+                <span class="text-xs font-mono text-neutral-500">En entrenamiento</span>
+              </div>
+              <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+                Nuestro primer modelo propio de la familia RionSilicon se está entrenando actualmente. En cuanto termine el entrenamiento y pase nuestras pruebas, publicaremos el código, la configuración y los pesos completos en abierto.
+              </p>
+
+              <div class="mt-6 border border-neutral-200 rounded-lg bg-white divide-y divide-neutral-200 text-xs font-mono">
+                <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+                  <span>1. Preparación y arquitectura</span>
+                  <span class="text-neutral-900">Completado</span>
+                </div>
+                <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+                  <span>2. Entrenamiento de Kryon</span>
+                  <span class="text-neutral-900">En curso</span>
+                </div>
+                <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-500">
+                  <span>3. Publicación de pesos y guía</span>
+                  <span>Pendiente</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-neutral-200 flex items-center justify-between text-xs text-neutral-500">
+              <span>Desarrollado por el equipo de RionAI</span>
+              <span class="font-mono text-neutral-700">openrion / rionsilicon</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Tres puntos clave (mismo estilo directo sin cajas ni iconos de rionai.xyz) -->
+    <section class="border-t border-neutral-200">
+      <div class="max-w-5xl mx-auto px-5 py-14 grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div>
+          <h3 class="text-base font-semibold text-neutral-900" data-i18n="feat.f1Title">100% código abierto</h3>
+          <p class="mt-2 text-sm text-neutral-600 leading-relaxed" data-i18n="feat.f1Desc">
+            Publicamos el código, los pesos y la configuración. Puedes leer cómo funciona por dentro, adaptarlo a tus datos y usarlo en tus propios proyectos.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-base font-semibold text-neutral-900" data-i18n="feat.f2Title">Línea RionSilicon</h3>
+          <p class="mt-2 text-sm text-neutral-600 leading-relaxed" data-i18n="feat.f2Desc">
+            Todos los modelos open source de OpenRion llevan el nombre RionSilicon. Así queda claro qué modelos pertenecen a nuestra rama abierta.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-base font-semibold text-neutral-900" data-i18n="feat.f3Title">Sin depender de nadie</h3>
+          <p class="mt-2 text-sm text-neutral-600 leading-relaxed" data-i18n="feat.f3Desc">
+            Descarga el modelo y ejecútalo en tu ordenador o en tu propio servidor. Sin claves de API, sin límites de peticiones y sin enviar tus datos fuera.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección RionSilicon Kryon (estilo editorial + tabla limpia de RionAI) -->
+    <section id="kryon" class="border-t border-neutral-200">
+      <div class="max-w-5xl mx-auto px-5 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-medium text-neutral-500 mb-2" data-i18n="kryon.eyebrow">En entrenamiento</p>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900">
+              RionSilicon Kryon
+            </h2>
+            <p class="mt-4 text-sm sm:text-[15px] text-neutral-600 leading-relaxed" data-i18n="kryon.p1">
+              Kryon es el primer modelo que estamos entrenando para OpenRion. Es el punto de partida de la familia RionSilicon y está pensado para poder ejecutarse en hardware común sin perder calidad en tareas de texto, razonamiento y código.
+            </p>
+            <p class="mt-3 text-sm sm:text-[15px] text-neutral-600 leading-relaxed" data-i18n="kryon.p2">
+              Todavía no está disponible para descarga porque seguimos entrenándolo. Cuando esté listo, lo publicaremos completo para que cualquiera pueda descargarlo, probarlo y construir encima.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 border border-neutral-200 rounded-xl overflow-hidden bg-white">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm border-collapse">
+                <thead>
+                  <tr class="border-b border-neutral-200 bg-neutral-50 text-xs text-neutral-500">
+                    <th class="py-3 px-4 font-medium">Apartado</th>
+                    <th class="py-3 px-4 font-medium text-neutral-900">RionSilicon Kryon</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-neutral-200 text-neutral-700">
+                  <tr>
+                    <td class="py-3 px-4 text-neutral-500">Familia</td>
+                    <td class="py-3 px-4 font-medium text-neutral-900">RionSilicon (OpenRion)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 text-neutral-500">Estado</td>
+                    <td class="py-3 px-4 font-medium text-neutral-900">En entrenamiento</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 text-neutral-500">Disponibilidad</td>
+                    <td class="py-3 px-4">100% código abierto cuando finalice el entrenamiento</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 text-neutral-500">Instrucciones de uso</td>
+                    <td class="py-3 px-4">Se publicarán junto con los pesos</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo de modelos RionSilicon -->
+    <section id="modelos" class="border-t border-neutral-200 bg-neutral-50/50">
+      <div class="max-w-5xl mx-auto px-5 py-16">
+        <div class="max-w-xl mb-10">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900" data-i18n="models.title">
+            Modelos RionSilicon
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-[15px] text-neutral-600 leading-relaxed" data-i18n="models.desc">
+            Cada nuevo modelo abierto que publiquemos en OpenRion se añadirá a esta serie.
+          </p>
+        </div>
+
+        <div class="border border-neutral-200 rounded-xl bg-white divide-y divide-neutral-200">
+          <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h3 class="text-base font-semibold text-neutral-900">RionSilicon Kryon</h3>
+                <span class="text-xs px-2 py-0.5 rounded bg-neutral-900 text-white">En entrenamiento</span>
+              </div>
+              <p class="mt-1.5 text-sm text-neutral-600 max-w-xl">
+                Nuestro primer modelo open source. Se está entrenando actualmente y será el primero en publicarse en abierto bajo OpenRion.
+              </p>
+            </div>
+            <span class="shrink-0 text-xs font-mono text-neutral-500">Próximamente</span>
+          </div>
+
+          <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h3 class="text-base font-semibold text-neutral-900">Futuros modelos RionSilicon</h3>
+                <span class="text-xs px-2 py-0.5 rounded bg-neutral-100 text-neutral-600 border border-neutral-200">Planificado</span>
+              </div>
+              <p class="mt-1.5 text-sm text-neutral-600 max-w-xl">
+                Iremos publicando nuevas versiones y tamaños de la familia RionSilicon conforme los entrenemos y evaluemos, siempre abiertos desde el primer día.
+              </p>
+            </div>
+            <span class="shrink-0 text-xs font-mono text-neutral-400">OpenRion</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre el proyecto (espejo de la sección de infraestructura de RionAI) -->
+    <section id="proyecto" class="border-t border-neutral-200">
+      <div class="max-w-5xl mx-auto px-5 py-16">
+        <div class="max-w-xl mb-10">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900" data-i18n="about.title">
+            Parte de RionAI, abierto a todos
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-[15px] text-neutral-600 leading-relaxed" data-i18n="about.desc">
+            OpenRion nace del mismo equipo detrás de RionAI, con el objetivo de compartir nuestros propios modelos de forma abierta y verificable.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div>
+            <h3 class="text-sm font-semibold text-neutral-900">Desarrollo propio</h3>
+            <p class="mt-2 text-sm text-neutral-600 leading-relaxed">
+              Publicamos modelos que entrenamos y mantenemos nosotros mismos, documentando cada versión con claridad.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-neutral-900">Colaboración en GitHub</h3>
+            <p class="mt-2 text-sm text-neutral-600 leading-relaxed">
+              El código, los issues y las mejoras se gestionan en abierto para que cualquiera pueda aportar o reportar fallos.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-neutral-900">Misma identidad</h3>
+            <p class="mt-2 text-sm text-neutral-600 leading-relaxed">
+              OpenRion convive junto a RionAI: si quieres usar el asistente listo en la web tienes RionAI; si quieres los modelos abiertos, tienes OpenRion.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (misma estructura sobria que rionai.xyz) -->
+  <footer class="border-t border-neutral-200 bg-white">
+    <div class="max-w-5xl mx-auto px-5 py-12">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">
+        <div class="col-span-2 sm:col-span-1">
+          <span class="font-semibold text-neutral-900">OpenRion</span>
+          <p class="mt-2.5 text-xs text-neutral-500 leading-relaxed">
+            Modelos 100% código abierto de RionAI. Familia RionSilicon.
+          </p>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold text-neutral-900 mb-3">OpenRion</p>
+          <ul class="space-y-2 text-xs text-neutral-600">
+            <li><a href="#kryon" class="hover:text-neutral-900">RionSilicon Kryon</a></li>
+            <li><a href="#modelos" class="hover:text-neutral-900">Modelos</a></li>
+            <li><a href="#proyecto" class="hover:text-neutral-900">Proyecto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold text-neutral-900 mb-3">RionAI</p>
+          <ul class="space-y-2 text-xs text-neutral-600">
+            <li><a href="https://www.rionai.xyz" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-900">rionai.xyz</a></li>
+            <li><a href="https://www.rionai.xyz/blog/" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-900">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold text-neutral-900 mb-3">Comunidad</p>
+          <ul class="space-y-2 text-xs text-neutral-600">
+            <li><a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-900">GitHub</a></li>
+            <li><a href="#proyecto" class="hover:text-neutral-900">Sobre el proyecto</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-neutral-200 flex flex-col sm:flex-row justify-between gap-2 text-xs text-neutral-500">
+        <span>© 2026 OpenRion · RionAI</span>
+        <span>RionSilicon · Open Source</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Menú móvil
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    menuBtn.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileNav.classList.add('hidden'));
+    });
+
+    // Selector del bloque de vista previa
+    const previewData = {
+      kryon: `
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-semibold text-neutral-900">RionSilicon Kryon</h2>
+          <span class="text-xs font-mono text-neutral-500">En entrenamiento</span>
+        </div>
+        <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+          Nuestro primer modelo propio de la familia RionSilicon se está entrenando actualmente. En cuanto termine el entrenamiento y pase nuestras pruebas, publicaremos el código, la configuración y los pesos completos en abierto.
+        </p>
+        <div class="mt-6 border border-neutral-200 rounded-lg bg-white divide-y divide-neutral-200 text-xs font-mono">
+          <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+            <span>1. Preparación y arquitectura</span>
+            <span class="text-neutral-900">Completado</span>
+          </div>
+          <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+            <span>2. Entrenamiento de Kryon</span>
+            <span class="text-neutral-900">En curso</span>
+          </div>
+          <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-500">
+            <span>3. Publicación de pesos y guía</span>
+            <span>Pendiente</span>
+          </div>
+        </div>
+      `,
+      upcoming: `
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-semibold text-neutral-900">Próximos RionSilicon</h2>
+          <span class="text-xs font-mono text-neutral-500">openrion/roadmap</span>
+        </div>
+        <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+          Todos los modelos open source que desarrollemos se publicarán bajo la familia RionSilicon. Tras terminar Kryon, trabajaremos en nuevas versiones y tamaños para distintos tipos de hardware.
+        </p>
+        <div class="mt-6 border border-neutral-200 rounded-lg bg-white divide-y divide-neutral-200 text-xs font-mono">
+          <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+            <span>RionSilicon Kryon</span>
+            <span class="text-neutral-900">En entrenamiento</span>
+          </div>
+          <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-600">
+            <span>Nuevas variantes RionSilicon</span>
+            <span class="text-neutral-400">Planificado</span>
+          </div>
+        </div>
+      `
+    };
+
+    document.querySelectorAll('.model-switch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.model-switch').forEach(b => {
+          b.classList.remove('bg-neutral-100', 'text-neutral-900', 'font-medium');
+          b.classList.add('text-neutral-600');
+        });
+        btn.classList.add('bg-neutral-100', 'text-neutral-900', 'font-medium');
+        btn.classList.remove('text-neutral-600');
+        document.getElementById('preview-content').innerHTML = previewData[btn.dataset.model];
+      });
+    });
+
+    // Cambio ES / EN
+    const i18n = {
+      es: {
+        'nav.kryon': 'RionSilicon Kryon',
+        'nav.models': 'Modelos',
+        'nav.about': 'Proyecto',
+        'nav.github': 'GitHub',
+        'hero.title': 'Nuestros modelos, en código abierto.',
+        'hero.desc': 'OpenRion es el proyecto donde publicaremos los modelos propios de RionAI al 100% de código abierto. Todos nuestros modelos abiertos se llamarán RionSilicon, y el primero, RionSilicon Kryon, se está entrenando ahora mismo.',
+        'hero.ctaPrimary': 'Estado de Kryon',
+        'hero.ctaSecondary': 'Seguir en GitHub',
+        'preview.sidebarTitle': 'Familia RionSilicon',
+        'feat.f1Title': '100% código abierto',
+        'feat.f1Desc': 'Publicamos el código, los pesos y la configuración. Puedes leer cómo funciona por dentro, adaptarlo a tus datos y usarlo en tus propios proyectos.',
+        'feat.f2Title': 'Línea RionSilicon',
+        'feat.f2Desc': 'Todos los modelos open source de OpenRion llevan el nombre RionSilicon. Así queda claro qué modelos pertenecen a nuestra rama abierta.',
+        'feat.f3Title': 'Sin depender de nadie',
+        'feat.f3Desc': 'Cuando se publique, podrás descargarlo y ejecutarlo en tu ordenador o servidor. Sin claves de API, sin límites y sin enviar tus datos fuera.',
+        'kryon.eyebrow': 'En entrenamiento',
+        'kryon.p1': 'Kryon es el primer modelo que estamos entrenando para OpenRion. Es el punto de partida de la familia RionSilicon y está pensado para poder ejecutarse en hardware común sin perder calidad en tareas de texto, razonamiento y código.',
+        'kryon.p2': 'Todavía no está disponible para descarga porque seguimos entrenándolo. Cuando esté listo, lo publicaremos completo para que cualquiera pueda descargarlo, probarlo y construir encima.',
+        'models.title': 'Modelos RionSilicon',
+        'models.desc': 'Cada nuevo modelo abierto que publiquemos en OpenRion se añadirá a esta serie.',
+        'about.title': 'Parte de RionAI, abierto a todos',
+        'about.desc': 'OpenRion nace del mismo equipo detrás de RionAI, con el objetivo de compartir nuestros propios modelos de forma abierta y verificable.'
+      },
+      en: {
+        'nav.kryon': 'RionSilicon Kryon',
+        'nav.models': 'Models',
+        'nav.about': 'Project',
+        'nav.github': 'GitHub',
+        'hero.title': 'Our own models, fully open source.',
+        'hero.desc': 'OpenRion is where we will publish RionAI’s own models 100% open source. Every open model belongs to the RionSilicon family, and our first one, RionSilicon Kryon, is currently in training.',
+        'hero.ctaPrimary': 'Kryon status',
+        'hero.ctaSecondary': 'Follow on GitHub',
+        'preview.sidebarTitle': 'RionSilicon Family',
+        'feat.f1Title': '100% open source',
+        'feat.f1Desc': 'We publish the code, weights, and configuration. You can inspect how it works, adapt it to your data, and use it in your own projects.',
+        'feat.f2Title': 'The RionSilicon line',
+        'feat.f2Desc': 'Every open-source model from OpenRion is named RionSilicon, making it clear which models belong to our open branch.',
+        'feat.f3Title': 'Run it yourself',
+        'feat.f3Desc': 'Once released, you will be able to download and run it on your own computer or server. No API keys, no limits, and nothing leaves your machine.',
+        'kryon.eyebrow': 'In training',
+        'kryon.p1': 'Kryon is the first model we are training for OpenRion. It starts the RionSilicon family and is built to run on everyday hardware while staying solid on text, reasoning, and code.',
+        'kryon.p2': 'It is not available for download yet as training is still underway. Once ready, we will release it openly so anyone can download it, test it, and build on top of it.',
+        'models.title': 'RionSilicon models',
+        'models.desc': 'Every new open model published on OpenRion will be added to this series.',
+        'about.title': 'Built by RionAI, open to everyone',
+        'about.desc': 'OpenRion comes from the same team behind RionAI, focused on releasing our own models openly.'
+      }
+    };
+
+    let lang = 'es';
+    const langBtn = document.getElementById('lang-btn');
+    langBtn.addEventListener('click', () => {
+      lang = lang === 'es' ? 'en' : 'es';
+      langBtn.textContent = lang.toUpperCase();
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (i18n[lang][k]) el.textContent = i18n[lang][k];
+      });
+    });
+  </script>
+</body>
+</html>
