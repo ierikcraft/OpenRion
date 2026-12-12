@@ -2,27 +2,27 @@
 
 
 
-# OpenRion
+# RionSilicon Kryon
 
 
 
-**Modelos propios de inteligencia artificial, 100% de código abierto.**  
+**El primer modelo 100% de código abierto de [OpenRion](https://open.rionai.xyz).**  
 
-Iniciativa open source de [RionAI](https://rionai.xyz) · Familia **RionSilicon**
+Familia **RionSilicon** · Desarrollado por [RionAI](https://rionai.xyz)
 
 
 
 <p>
 
-  <img src="https://img.shields.io/badge/Open_Source-100%25-111111?style=flat-square" alt="100% Open Source" />
+  <img src="https://img.shields.io/badge/Familia-RionSilicon-111111?style=flat-square" alt="Familia RionSilicon" />
 
-  <img src="https://img.shields.io/badge/Familia-RionSilicon-262626?style=flat-square" alt="Familia RionSilicon" />
+  <img src="https://img.shields.io/badge/Estado-Disponible-262626?style=flat-square" alt="Disponible" />
 
-  <img src="https://img.shields.io/badge/RionSilicon_Kryon-Entrenamiento_iniciado-525252?style=flat-square" alt="RionSilicon Kryon entrenamiento iniciado" />
+  <a href="https://huggingface.co/OpenRion/Kryon"><img src="https://img.shields.io/badge/Hugging_Face-OpenRion%2FKryon-111111?style=flat-square" alt="Hugging Face OpenRion/Kryon" /></a>
 
-  <a href="https://open.rionai.xyz"><img src="https://img.shields.io/badge/Web-open.rionai.xyz-111111?style=flat-square" alt="OpenRion Web" /></a>
+  <a href="https://open.rionai.xyz/silicon/kryon/model.html"><img src="https://img.shields.io/badge/Ficha-open.rionai.xyz-262626?style=flat-square" alt="Ficha oficial" /></a>
 
-  <a href="https://rionai.xyz"><img src="https://img.shields.io/badge/RionAI-rionai.xyz-262626?style=flat-square" alt="RionAI" /></a>
+  <a href="https://rionai.xyz"><img src="https://img.shields.io/badge/RionAI-rionai.xyz-525252?style=flat-square" alt="RionAI" /></a>
 
 </p>
 
@@ -30,15 +30,13 @@ Iniciativa open source de [RionAI](https://rionai.xyz) · Familia **RionSilicon*
 
 <p>
 
-  <a href="#qué-es-openrion">Proyecto</a> ·
+  <a href="#sobre-rionsilicon-kryon">Sobre Kryon</a> ·
 
-  <a href="#familia-rionsilicon">RionSilicon</a> ·
+  <a href="#ficha-del-modelo">Ficha</a> ·
 
-  <a href="#rionsilicon-kryon">Kryon</a> ·
+  <a href="#descarga-y-uso">Descarga y uso</a> ·
 
-  <a href="#hoja-de-ruta">Hoja de ruta</a> ·
-
-  <a href="#preguntas-frecuentes">FAQ</a>
+  <a href="#enlaces">Enlaces</a>
 
 </p>
 
@@ -52,35 +50,11 @@ Iniciativa open source de [RionAI](https://rionai.xyz) · Familia **RionSilicon*
 
 
 
-> [!IMPORTANT]
+> [!NOTE]
 
-> **El entrenamiento de RionSilicon Kryon ya ha comenzado.**  
+> **RionSilicon Kryon ya está disponible en Hugging Face:** [huggingface.co/OpenRion/Kryon](https://huggingface.co/OpenRion/Kryon)  
 
-> Todavía no hay pesos ni instrucciones de descarga publicadas. En cuanto finalice el entrenamiento y supere nuestras pruebas internas, liberaremos el modelo completo en este repositorio y en [open.rionai.xyz](https://open.rionai.xyz).
-
-
-
----
-
-
-
-## Qué es OpenRion
-
-
-
-**OpenRion** ([open.rionai.xyz](https://open.rionai.xyz)) es la rama de código abierto de [RionAI](https://rionai.xyz), creada con un objetivo directo: desarrollar y publicar nuestros propios modelos de inteligencia artificial de forma completamente abierta.
-
-
-
-Queremos que cualquier persona, desarrollador o equipo pueda:
-
-
-
-- **Inspeccionar** el código, la arquitectura y la configuración sin cajas negras.
-
-- **Ejecutar** los modelos en su propio hardware, sin depender de APIs externas ni límites de uso.
-
-- **Modificar y adaptar** los modelos a sus propios proyectos y conjuntos de datos.
+> Ficha oficial en la web: [open.rionai.xyz/silicon/kryon/model.html](https://open.rionai.xyz/silicon/kryon/model.html)
 
 
 
@@ -88,21 +62,15 @@ Queremos que cualquier persona, desarrollador o equipo pueda:
 
 
 
-## Familia RionSilicon
+## Sobre RionSilicon Kryon
 
 
 
-Todos los modelos de código abierto que lancemos bajo OpenRion pertenecerán a la familia **RionSilicon**. Este nombre unifica toda nuestra línea abierta y la diferencia claramente de los sistemas internos de RionAI.
+**RionSilicon Kryon** es el modelo inaugural de la familia **RionSilicon** y el primer lanzamiento de **OpenRion** ([open.rionai.xyz](https://open.rionai.xyz)), la iniciativa de código abierto de [RionAI](https://rionai.xyz).
 
 
 
-| Modelo | Familia | Enfoque | Estado |
-
-| :--- | :--- | :--- | :--- |
-
-| **RionSilicon Kryon** | `RionSilicon` | Texto, razonamiento y código | `Entrenamiento iniciado` |
-
-| **Próximos modelos** | `RionSilicon` | Nuevos tamaños y variantes | `Planificado` |
+Está pensado para ofrecer un modelo propio, transparente y abierto en tareas de texto, razonamiento y código, diseñado para ejecutarse en local sin depender de APIs externas ni servidores cerrados.
 
 
 
@@ -110,61 +78,29 @@ Todos los modelos de código abierto que lancemos bajo OpenRion pertenecerán a 
 
 
 
-## RionSilicon Kryon
+## Ficha del modelo
 
 
 
-**RionSilicon Kryon** es el primer modelo de la familia RionSilicon y el punto de partida de OpenRion. **Su entrenamiento ya ha empezado** y actualmente se encuentra en curso.
-
-
-
-Está diseñado buscando un equilibrio sólido entre calidad de respuesta y eficiencia, con la meta de que pueda ejecutarse en hardware común cuando sea publicado.
-
-
-
-### Qué incluirá el lanzamiento
-
-
-
-Cuando **RionSilicon Kryon** termine su fase de entrenamiento y evaluación, publicaremos:
-
-
-
-| Componente | Descripción |
+| Apartado | Detalle |
 
 | :--- | :--- |
 
-| **Pesos del modelo** | Pesos completos listos para descargar y ejecutar en local. |
+| **Nombre** | `RionSilicon Kryon` |
 
-| **Código y configuración** | Archivos necesarios para revisar la arquitectura y reproducir el entorno. |
+| **Familia** | `RionSilicon` |
 
-| **Documentación** | Guía clara de requisitos, carga y uso en ordenador o servidor propio. |
+| **Identificador** | `OpenRion/Kryon` |
 
+| **Proyecto** | [OpenRion](https://open.rionai.xyz) (por [RionAI](https://rionai.xyz)) |
 
+| **Estado** | `Disponible` |
 
----
+| **Disponibilidad** | 100% código abierto |
 
+| **Repositorio Hugging Face** | [huggingface.co/OpenRion/Kryon](https://huggingface.co/OpenRion/Kryon) |
 
-
-## Hoja de ruta
-
-
-
-Seguimiento público del desarrollo de nuestro primer lanzamiento:
-
-
-
-- [x] Definición del proyecto **OpenRion** y la línea **RionSilicon**
-
-- [x] Preparación y diseño de la arquitectura base
-
-- [x] Inicio del entrenamiento de **RionSilicon Kryon**
-
-- [ ] Finalización del entrenamiento y evaluación interna *(en curso)*
-
-- [ ] Publicación de pesos, código y documentación en abierto
-
-- [ ] Desarrollo de nuevas variantes de la familia **RionSilicon**
+| **Ficha oficial** | [open.rionai.xyz/silicon/kryon/model.html](https://open.rionai.xyz/silicon/kryon/model.html) |
 
 
 
@@ -172,43 +108,73 @@ Seguimiento público del desarrollo de nuestro primer lanzamiento:
 
 
 
-## Preguntas frecuentes
+## Descarga y uso
 
 
 
-<details>
-
-<summary><strong>¿Cuál es la diferencia entre RionAI y OpenRion?</strong></summary>
-
-<br />
-
-<strong>RionAI</strong> (<a href="https://rionai.xyz">rionai.xyz</a>) es nuestro asistente listo para usar con su propia infraestructura. <strong>OpenRion</strong> (<a href="https://open.rionai.xyz">open.rionai.xyz</a>) es el proyecto paralelo dedicado exclusivamente a entrenar y publicar nuestros propios modelos al 100% de código abierto bajo la familia <strong>RionSilicon</strong>.
-
-</details>
+### Con Hugging Face CLI
 
 
 
-<details>
+\`\`\`bash
 
-<summary><strong>¿Cuándo se podrá descargar RionSilicon Kryon?</strong></summary>
+pip install -U huggingface_hub
 
-<br />
+huggingface-cli download OpenRion/Kryon
 
-El entrenamiento de <strong>RionSilicon Kryon</strong> ya ha empezado, pero todavía está en curso. No hemos fijado una fecha cerrada para no comprometer la calidad del modelo; anunciaremos el lanzamiento aquí mismo y en <a href="https://open.rionai.xyz">open.rionai.xyz</a> en cuanto esté listo.
-
-</details>
+\`\`\`
 
 
 
-<details>
+### Con Python (`transformers`)
 
-<summary><strong>¿Cómo puedo seguir el avance o colaborar?</strong></summary>
 
-<br />
 
-Puedes darle a <strong>Star</strong> o <strong>Watch</strong> en este repositorio para recibir avisos cuando publiquemos avances, pesos o nuevas versiones, y abrir <em>issues</em> con sugerencias o preguntas.
+\`\`\`python
 
-</details>
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+
+
+model_id = "OpenRion/Kryon"
+
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+
+model = AutoModelForCausalLM.from_pretrained(model_id)
+
+\`\`\`
+
+
+
+### Con Git LFS
+
+
+
+\`\`\`bash
+
+git lfs install
+
+git clone https://huggingface.co/OpenRion/Kryon
+
+\`\`\`
+
+
+
+---
+
+
+
+## Enlaces
+
+
+
+- **Modelo en Hugging Face:** [huggingface.co/OpenRion/Kryon](https://huggingface.co/OpenRion/Kryon)
+
+- **Ficha de Kryon:** [open.rionai.xyz/silicon/kryon/model.html](https://open.rionai.xyz/silicon/kryon/model.html)
+
+- **OpenRion:** [open.rionai.xyz](https://open.rionai.xyz)
+
+- **RionAI:** [rionai.xyz](https://rionai.xyz)
 
 
 
@@ -220,9 +186,9 @@ Puedes darle a <strong>Star</strong> o <strong>Watch</strong> en este repositori
 
 
 
-**OpenRion** · Desarrollado por el equipo de [RionAI](https://rionai.xyz)  
+**RionSilicon Kryon** · Parte de [OpenRion](https://open.rionai.xyz) y [RionAI](https://rionai.xyz)  
 
-[open.rionai.xyz](https://open.rionai.xyz) · [rionai.xyz](https://rionai.xyz) · [Blog](https://rionai.xyz/blog/)
+[Hugging Face](https://huggingface.co/OpenRion/Kryon) · [open.rionai.xyz](https://open.rionai.xyz) · [rionai.xyz](https://rionai.xyz)
 
 
 
