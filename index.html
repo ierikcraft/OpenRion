@@ -54,8 +54,10 @@
       <!-- Enlaces -->
       <nav class="hidden md:flex items-center gap-6 text-[13.5px] text-neutral-600">
         <a href="#modelos" class="hover:text-neutral-900 transition-colors" data-i18n="nav.models">Modelos</a>
-        <a href="/silicon/kryon/model.html" class="hover:text-neutral-900 transition-colors" data-i18n="nav.kryon">RionSilicon Kryon</a>
-        <a href="#proyecto" class="hover:text-neutral-900 transition-colors" data-i18n="nav.about">Proyecto</a>
+        <a href="#ranking" class="hover:text-neutral-900 transition-colors" data-i18n="nav.ranking">Ranking</a>
+        <a href="/silicon/onyx/model.html" class="hover:text-neutral-900 transition-colors">Onyx</a>
+        <a href="/silicon/kryon/model.html" class="hover:text-neutral-900 transition-colors">Kryon</a>
+        <a href="/silicon/aero/model.html" class="hover:text-neutral-900 transition-colors">Aero</a>
       </nav>
 
       <!-- Acciones derecha -->
@@ -63,7 +65,7 @@
         <button id="lang-btn" type="button" class="px-2.5 py-1.5 text-xs font-medium text-neutral-600 hover:text-neutral-900 rounded-lg hover:bg-neutral-100 transition-colors">
           ES
         </button>
-        <a href="https://huggingface.co/OpenRion/Kryon" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-neutral-900 text-white text-[13px] font-medium hover:bg-neutral-800 transition-colors" data-i18n="nav.hf">
+        <a href="https://huggingface.co/OpenRion" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-neutral-900 text-white text-[13px] font-medium hover:bg-neutral-800 transition-colors" data-i18n="nav.hf">
           Hugging Face
         </a>
         <button id="menu-btn" type="button" class="md:hidden p-2 text-neutral-600 hover:text-neutral-900 rounded-lg hover:bg-neutral-100" aria-label="Menú">
@@ -77,9 +79,11 @@
     <!-- Menú móvil -->
     <div id="mobile-nav" class="hidden md:hidden border-t border-neutral-200 bg-white px-5 py-3 space-y-2 text-sm text-neutral-700">
       <a href="#modelos" class="block py-1" data-i18n="nav.models">Modelos</a>
-      <a href="/silicon/kryon/model.html" class="block py-1" data-i18n="nav.kryon">RionSilicon Kryon</a>
-      <a href="#proyecto" class="block py-1" data-i18n="nav.about">Proyecto</a>
-      <a href="https://huggingface.co/OpenRion/Kryon" target="_blank" rel="noopener noreferrer" class="block py-1 font-medium text-neutral-900">Hugging Face</a>
+      <a href="#ranking" class="block py-1" data-i18n="nav.ranking">Ranking</a>
+      <a href="/silicon/onyx/model.html" class="block py-1">RionSilicon Onyx</a>
+      <a href="/silicon/kryon/model.html" class="block py-1">RionSilicon Kryon</a>
+      <a href="/silicon/aero/model.html" class="block py-1">RionSilicon Aero</a>
+      <a href="https://huggingface.co/OpenRion" target="_blank" rel="noopener noreferrer" class="block py-1 font-medium text-neutral-900">Hugging Face</a>
     </div>
   </header>
 
@@ -92,15 +96,15 @@
           Nuestros modelos, en código abierto.
         </h1>
         <p class="mt-5 text-base sm:text-[17px] text-neutral-600 leading-relaxed" data-i18n="hero.desc">
-          OpenRion es el proyecto donde publicamos los modelos propios de RionAI al 100% de código abierto. Todos nuestros modelos abiertos pertenecen a la familia RionSilicon, empezando por RionSilicon Kryon, ya disponible en Hugging Face.
+          OpenRion es el proyecto donde publicamos los modelos propios de RionAI al 100% de código abierto. La familia RionSilicon cuenta ahora con tres modelos: Onyx (32B), Kryon (15B) y Aero (4B, con versión ultra ligera).
         </p>
 
         <div class="mt-7 flex flex-wrap items-center gap-3">
-          <a href="/silicon/kryon/model.html" class="px-4 py-2.5 rounded-lg bg-neutral-900 text-white text-sm font-medium hover:bg-neutral-800 transition-colors" data-i18n="hero.ctaPrimary">
-            Ver RionSilicon Kryon
+          <a href="#modelos" class="px-4 py-2.5 rounded-lg bg-neutral-900 text-white text-sm font-medium hover:bg-neutral-800 transition-colors" data-i18n="hero.ctaPrimary">
+            Ver todos los modelos
           </a>
-          <a href="https://huggingface.co/OpenRion/Kryon" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg border border-neutral-300 text-neutral-800 text-sm font-medium hover:bg-neutral-50 transition-colors" data-i18n="hero.ctaSecondary">
-            Abrir en Hugging Face
+          <a href="#ranking" class="px-4 py-2.5 rounded-lg border border-neutral-300 text-neutral-800 text-sm font-medium hover:bg-neutral-50 transition-colors" data-i18n="hero.ctaSecondary">
+            Ver ranking
           </a>
         </div>
       </div>
@@ -113,28 +117,32 @@
           <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-neutral-200 p-5 bg-white">
             <p class="text-xs font-medium text-neutral-500 mb-3" data-i18n="preview.sidebarTitle">Familia RionSilicon</p>
             <div class="space-y-1">
-              <button type="button" data-model="kryon" class="model-switch w-full text-left px-3 py-2 rounded-lg bg-neutral-100 text-neutral-900 text-sm font-medium flex items-center justify-between">
-                <span>RionSilicon Kryon</span>
-                <span class="text-xs text-neutral-600 font-normal">Disponible</span>
+              <button type="button" data-model="onyx" class="model-switch w-full text-left px-3 py-2 rounded-lg bg-neutral-100 text-neutral-900 text-sm font-medium flex items-center justify-between">
+                <span>#1 RionSilicon Onyx</span>
+                <span class="text-xs font-mono text-neutral-600 font-normal">32B</span>
               </button>
-              <button type="button" data-model="upcoming" class="model-switch w-full text-left px-3 py-2 rounded-lg text-neutral-600 hover:bg-neutral-50 text-sm flex items-center justify-between">
-                <span>Próximos RionSilicon</span>
-                <span class="text-xs text-neutral-400">Planificado</span>
+              <button type="button" data-model="kryon" class="model-switch w-full text-left px-3 py-2 rounded-lg text-neutral-600 hover:bg-neutral-50 text-sm flex items-center justify-between">
+                <span>#2 RionSilicon Kryon</span>
+                <span class="text-xs font-mono text-neutral-500 font-normal">15B</span>
+              </button>
+              <button type="button" data-model="aero" class="model-switch w-full text-left px-3 py-2 rounded-lg text-neutral-600 hover:bg-neutral-50 text-sm flex items-center justify-between">
+                <span>#3 RionSilicon Aero</span>
+                <span class="text-xs font-mono text-neutral-500 font-normal">4B</span>
               </button>
             </div>
 
             <div class="mt-6 pt-5 border-t border-neutral-200 space-y-2 text-xs text-neutral-600">
               <div class="flex justify-between">
-                <span>Estado actual</span>
-                <span class="font-mono text-neutral-900">Publicado</span>
+                <span>Modelos publicados</span>
+                <span class="font-mono text-neutral-900">3</span>
               </div>
               <div class="flex justify-between">
-                <span>Repositorio</span>
-                <span class="font-mono text-neutral-900">OpenRion/Kryon</span>
+                <span>Más inteligente</span>
+                <span class="font-mono text-neutral-900">Onyx (32B)</span>
               </div>
               <div class="flex justify-between">
-                <span>Código</span>
-                <span class="font-mono text-neutral-900">100% Open Source</span>
+                <span>Más rápido</span>
+                <span class="font-mono text-neutral-900">Aero (4B)</span>
               </div>
             </div>
           </div>
@@ -143,32 +151,32 @@
           <div class="md:col-span-8 p-6 sm:p-8 flex flex-col justify-between bg-neutral-50/50">
             <div id="preview-content">
               <div class="flex items-center justify-between gap-2">
-                <h2 class="text-lg font-semibold text-neutral-900">RionSilicon Kryon</h2>
-                <span class="text-xs font-mono text-neutral-500">OpenRion/Kryon</span>
+                <h2 class="text-lg font-semibold text-neutral-900">RionSilicon Onyx</h2>
+                <span class="text-xs font-mono text-neutral-500">32B · #1 en el ranking</span>
               </div>
               <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
-                Nuestro primer modelo propio de la familia RionSilicon ya está publicado en Hugging Face. Puedes consultar toda la información en su ficha o descargar los archivos directamente.
+                Nuestro modelo más inteligente hasta la fecha, claramente por encima de Kryon y Aero en razonamiento y calidad de respuesta. Además, es el segundo más veloz de la familia.
               </p>
 
               <div class="mt-6 border border-neutral-200 rounded-lg bg-white divide-y divide-neutral-200 text-xs font-mono">
                 <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+                  <span>Parámetros</span>
+                  <span class="text-neutral-900">32B</span>
+                </div>
+                <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+                  <span>Posición</span>
+                  <span class="text-neutral-900">#1 inteligencia · #2 velocidad</span>
+                </div>
+                <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
                   <span>Ficha del modelo</span>
-                  <a href="/silicon/kryon/model.html" class="underline underline-offset-2 text-neutral-900 hover:text-neutral-600">/silicon/kryon/model.html</a>
-                </div>
-                <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
-                  <span>Hugging Face</span>
-                  <a href="https://huggingface.co/OpenRion/Kryon" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 text-neutral-900 hover:text-neutral-600">OpenRion/Kryon</a>
-                </div>
-                <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
-                  <span>Familia</span>
-                  <span class="text-neutral-900">RionSilicon</span>
+                  <a href="/silicon/onyx/model.html" class="underline underline-offset-2 text-neutral-900 hover:text-neutral-600">/silicon/onyx/model.html</a>
                 </div>
               </div>
             </div>
 
             <div class="mt-6 pt-4 border-t border-neutral-200 flex items-center justify-between text-xs text-neutral-500">
               <span>Desarrollado por el equipo de RionAI</span>
-              <a href="/silicon/kryon/model.html" class="font-medium text-neutral-900 hover:underline">Ver ficha completa →</a>
+              <a id="preview-link" href="/silicon/onyx/model.html" class="font-medium text-neutral-900 hover:underline">Ver ficha completa →</a>
             </div>
           </div>
 
@@ -212,28 +220,55 @@
               Todos los modelos
             </h2>
             <p class="mt-2.5 text-sm sm:text-[15px] text-neutral-600 leading-relaxed" data-i18n="models.desc">
-              Todos los modelos abiertos publicados bajo OpenRion pertenecen a la serie RionSilicon. Selecciona cualquier modelo para ver su ficha completa o abrirlo en Hugging Face.
+              Todos los modelos abiertos publicados bajo OpenRion pertenecen a la serie RionSilicon, ordenados según nuestro ranking interno de capacidad.
             </p>
           </div>
-          <span class="text-xs font-mono text-neutral-500">1 disponible · serie RionSilicon</span>
+          <span class="text-xs font-mono text-neutral-500">3 modelos · serie RionSilicon</span>
         </div>
 
-        <!-- Tabla / listado de modelos -->
+        <!-- Listado de modelos -->
         <div class="border border-neutral-200 rounded-xl bg-white overflow-hidden">
           <div class="divide-y divide-neutral-200">
 
-            <!-- RionSilicon Kryon -->
+            <!-- #1 RionSilicon Onyx -->
             <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
               <div class="space-y-1.5">
                 <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="text-xs font-mono text-neutral-500">#1</span>
+                  <a href="/silicon/onyx/model.html" class="text-base font-semibold text-neutral-900 hover:underline">
+                    RionSilicon Onyx
+                  </a>
+                  <span class="text-xs px-2 py-0.5 rounded bg-neutral-900 text-white">32B</span>
+                  <span class="text-xs px-2 py-0.5 rounded bg-neutral-100 text-neutral-700 border border-neutral-200" data-i18n="models.onyxTag">El más inteligente</span>
+                </div>
+                <p class="text-sm text-neutral-600 max-w-2xl leading-relaxed" data-i18n="models.onyxDesc">
+                  Mucho más inteligente que Kryon y Aero, y el segundo más rápido de toda la familia. Pensado para tareas exigentes de razonamiento, código y análisis.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a href="/silicon/onyx/model.html" class="px-3.5 py-2 rounded-lg bg-neutral-900 text-white text-xs font-medium hover:bg-neutral-800 transition-colors" data-i18n="models.viewInfo">
+                  Ver información
+                </a>
+                <a href="https://huggingface.co/OpenRion/Onyx" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg border border-neutral-300 text-neutral-800 text-xs font-medium hover:bg-neutral-50 transition-colors">
+                  Hugging Face
+                </a>
+              </div>
+            </div>
+
+            <!-- #2 RionSilicon Kryon -->
+            <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="text-xs font-mono text-neutral-500">#2</span>
                   <a href="/silicon/kryon/model.html" class="text-base font-semibold text-neutral-900 hover:underline">
                     RionSilicon Kryon
                   </a>
-                  <span class="text-xs px-2 py-0.5 rounded bg-neutral-900 text-white">Disponible</span>
+                  <span class="text-xs px-2 py-0.5 rounded bg-neutral-900 text-white">15B</span>
                   <span class="text-xs font-mono text-neutral-500">OpenRion/Kryon</span>
                 </div>
                 <p class="text-sm text-neutral-600 max-w-2xl leading-relaxed" data-i18n="models.kryonDesc">
-                  Primer modelo de código abierto de la familia RionSilicon. Diseñado para ejecutarse en local en tareas de texto, razonamiento y código.
+                  Nuestro primer modelo de la familia RionSilicon. Tarda más en responder y está por debajo de Onyx en inteligencia, pero supera a Aero en capacidad general.
                 </p>
               </div>
 
@@ -247,19 +282,30 @@
               </div>
             </div>
 
-            <!-- Próximos modelos -->
-            <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 bg-neutral-50/40">
+            <!-- #3 RionSilicon Aero -->
+            <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
               <div class="space-y-1.5">
                 <div class="flex flex-wrap items-center gap-2.5">
-                  <h3 class="text-base font-semibold text-neutral-700" data-i18n="models.nextTitle">Próximos modelos RionSilicon</h3>
-                  <span class="text-xs px-2 py-0.5 rounded bg-neutral-100 text-neutral-600 border border-neutral-200" data-i18n="models.nextBadge">Planificado</span>
+                  <span class="text-xs font-mono text-neutral-500">#3</span>
+                  <a href="/silicon/aero/model.html" class="text-base font-semibold text-neutral-900 hover:underline">
+                    RionSilicon Aero
+                  </a>
+                  <span class="text-xs px-2 py-0.5 rounded bg-neutral-900 text-white">4B</span>
+                  <span class="text-xs px-2 py-0.5 rounded bg-neutral-100 text-neutral-700 border border-neutral-200" data-i18n="models.aeroTag">Ultra rápido · + versión ultra ligera</span>
                 </div>
-                <p class="text-sm text-neutral-500 max-w-2xl leading-relaxed" data-i18n="models.nextDesc">
-                  Nuevas versiones y tamaños de la familia RionSilicon que iremos incorporando a este catálogo conforme los entrenemos y evaluemos.
+                <p class="text-sm text-neutral-600 max-w-2xl leading-relaxed" data-i18n="models.aeroDesc">
+                  Modelo pequeño e inteligente, el más rápido de los tres. Incluye además una versión ultra ligera pensada específicamente para funcionar en portátiles poco potentes.
                 </p>
               </div>
 
-              <span class="shrink-0 text-xs font-mono text-neutral-400">OpenRion</span>
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a href="/silicon/aero/model.html" class="px-3.5 py-2 rounded-lg bg-neutral-900 text-white text-xs font-medium hover:bg-neutral-800 transition-colors" data-i18n="models.viewInfo">
+                  Ver información
+                </a>
+                <a href="https://huggingface.co/OpenRion/Aero" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg border border-neutral-300 text-neutral-800 text-xs font-medium hover:bg-neutral-50 transition-colors">
+                  Hugging Face
+                </a>
+              </div>
             </div>
 
           </div>
@@ -267,67 +313,69 @@
       </div>
     </section>
 
-    <!-- Destacado RionSilicon Kryon -->
-    <section id="kryon" class="border-t border-neutral-200">
+    <!-- Ranking y comparativa -->
+    <section id="ranking" class="border-t border-neutral-200">
       <div class="max-w-5xl mx-auto px-5 py-16">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div class="lg:col-span-5">
-            <p class="text-xs font-medium text-neutral-500 mb-2" data-i18n="kryon.eyebrow">Lanzamiento inaugural</p>
-            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900">
-              RionSilicon Kryon
-            </h2>
-            <p class="mt-4 text-sm sm:text-[15px] text-neutral-600 leading-relaxed" data-i18n="kryon.p1">
-              Kryon es el primer modelo que publicamos en OpenRion. Es el punto de partida de la familia RionSilicon y está disponible en Hugging Face para descargarlo, probarlo y construir encima.
-            </p>
-            <div class="mt-6 flex flex-wrap items-center gap-3">
-              <a href="/silicon/kryon/model.html" class="px-4 py-2 rounded-lg bg-neutral-900 text-white text-sm font-medium hover:bg-neutral-800 transition-colors" data-i18n="kryon.cta">
-                Ir a la ficha de Kryon
-              </a>
-              <a href="https://huggingface.co/OpenRion/Kryon" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-neutral-700 hover:text-neutral-900 underline underline-offset-4">
-                huggingface.co/OpenRion/Kryon
-              </a>
-            </div>
-          </div>
+        <div class="max-w-xl mb-10">
+          <p class="text-xs font-medium text-neutral-500 mb-2" data-i18n="ranking.eyebrow">Comparativa</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900" data-i18n="ranking.title">
+            Ranking de la familia RionSilicon
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-[15px] text-neutral-600 leading-relaxed" data-i18n="ranking.desc">
+            Cómo se comparan Onyx, Kryon y Aero en inteligencia, velocidad y requisitos de equipo para ayudarte a elegir cuál descargar.
+          </p>
+        </div>
 
-          <div class="lg:col-span-7 border border-neutral-200 rounded-xl overflow-hidden bg-white">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-sm border-collapse">
-                <thead>
-                  <tr class="border-b border-neutral-200 bg-neutral-50 text-xs text-neutral-500">
-                    <th class="py-3 px-4 font-medium">Apartado</th>
-                    <th class="py-3 px-4 font-medium text-neutral-900">RionSilicon Kryon</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-neutral-200 text-neutral-700">
-                  <tr>
-                    <td class="py-3 px-4 text-neutral-500">Familia</td>
-                    <td class="py-3 px-4 font-medium text-neutral-900">RionSilicon (OpenRion)</td>
-                  </tr>
-                  <tr>
-                    <td class="py-3 px-4 text-neutral-500">Estado</td>
-                    <td class="py-3 px-4 font-medium text-neutral-900">Disponible</td>
-                  </tr>
-                  <tr>
-                    <td class="py-3 px-4 text-neutral-500">Repositorio</td>
-                    <td class="py-3 px-4 font-mono text-xs">
-                      <a href="https://huggingface.co/OpenRion/Kryon" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 text-neutral-900">OpenRion/Kryon</a>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="py-3 px-4 text-neutral-500">Ficha técnica</td>
-                    <td class="py-3 px-4">
-                      <a href="/silicon/kryon/model.html" class="underline underline-offset-2 text-neutral-900">/silicon/kryon/model.html</a>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="border border-neutral-200 rounded-xl overflow-hidden bg-white">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-neutral-200 bg-neutral-50 text-xs text-neutral-500">
+                  <th class="py-3.5 px-4 font-medium">Puesto</th>
+                  <th class="py-3.5 px-4 font-medium text-neutral-900">Modelo</th>
+                  <th class="py-3.5 px-4 font-medium">Parámetros</th>
+                  <th class="py-3.5 px-4 font-medium">Inteligencia</th>
+                  <th class="py-3.5 px-4 font-medium">Velocidad</th>
+                  <th class="py-3.5 px-4 font-medium">Ideal para</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-200 text-neutral-700">
+                <tr>
+                  <td class="py-3.5 px-4 font-mono text-xs text-neutral-900 font-medium">#1</td>
+                  <td class="py-3.5 px-4 font-medium text-neutral-900">
+                    <a href="/silicon/onyx/model.html" class="hover:underline">RionSilicon Onyx</a>
+                  </td>
+                  <td class="py-3.5 px-4 font-mono text-xs">32B</td>
+                  <td class="py-3.5 px-4 font-medium text-neutral-900">La más alta</td>
+                  <td class="py-3.5 px-4">2º más veloz</td>
+                  <td class="py-3.5 px-4 text-neutral-600">Máxima calidad y razonamiento</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-mono text-xs text-neutral-500">#2</td>
+                  <td class="py-3.5 px-4 font-medium text-neutral-900">
+                    <a href="/silicon/kryon/model.html" class="hover:underline">RionSilicon Kryon</a>
+                  </td>
+                  <td class="py-3.5 px-4 font-mono text-xs">15B</td>
+                  <td class="py-3.5 px-4">Intermedia (supera a Aero)</td>
+                  <td class="py-3.5 px-4">El más lento</td>
+                  <td class="py-3.5 px-4 text-neutral-600">Uso general si no necesitas Onyx</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-mono text-xs text-neutral-500">#3</td>
+                  <td class="py-3.5 px-4 font-medium text-neutral-900">
+                    <a href="/silicon/aero/model.html" class="hover:underline">RionSilicon Aero</a>
+                  </td>
+                  <td class="py-3.5 px-4 font-mono text-xs">4B (+ ultra ligera)</td>
+                  <td class="py-3.5 px-4">Compacta</td>
+                  <td class="py-3.5 px-4 font-medium text-neutral-900">Ultra rápido (#1)</td>
+                  <td class="py-3.5 px-4 text-neutral-600">Respuestas instantáneas y portátiles modestos</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Sobre el proyecto -->
 
   </main>
 
@@ -343,11 +391,11 @@
         </div>
 
         <div>
-          <p class="text-xs font-semibold text-neutral-900 mb-3">OpenRion</p>
+          <p class="text-xs font-semibold text-neutral-900 mb-3">Modelos</p>
           <ul class="space-y-2 text-xs text-neutral-600">
-            <li><a href="#modelos" class="hover:text-neutral-900">Todos los modelos</a></li>
-            <li><a href="/silicon/kryon/model.html" class="hover:text-neutral-900">RionSilicon Kryon</a></li>
-            <li><a href="#proyecto" class="hover:text-neutral-900">Proyecto</a></li>
+            <li><a href="/silicon/onyx/model.html" class="hover:text-neutral-900">RionSilicon Onyx (32B)</a></li>
+            <li><a href="/silicon/kryon/model.html" class="hover:text-neutral-900">RionSilicon Kryon (15B)</a></li>
+            <li><a href="/silicon/aero/model.html" class="hover:text-neutral-900">RionSilicon Aero (4B)</a></li>
           </ul>
         </div>
 
@@ -363,7 +411,7 @@
         <div>
           <p class="text-xs font-semibold text-neutral-900 mb-3">Repositorios</p>
           <ul class="space-y-2 text-xs text-neutral-600">
-            <li><a href="https://huggingface.co/OpenRion/Kryon" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-900">Hugging Face</a></li>
+            <li><a href="https://huggingface.co/OpenRion" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-900">Hugging Face</a></li>
             <li><a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-900">GitHub</a></li>
           </ul>
         </div>
@@ -387,50 +435,91 @@
 
     // Selector del bloque de vista previa
     const previewData = {
-      kryon: `
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-lg font-semibold text-neutral-900">RionSilicon Kryon</h2>
-          <span class="text-xs font-mono text-neutral-500">OpenRion/Kryon</span>
-        </div>
-        <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
-          Nuestro primer modelo propio de la familia RionSilicon ya está publicado en Hugging Face. Puedes consultar toda la información en su ficha o descargar los archivos directamente.
-        </p>
-        <div class="mt-6 border border-neutral-200 rounded-lg bg-white divide-y divide-neutral-200 text-xs font-mono">
-          <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
-            <span>Ficha del modelo</span>
-            <a href="/silicon/kryon/model.html" class="underline underline-offset-2 text-neutral-900 hover:text-neutral-600">/silicon/kryon/model.html</a>
+      onyx: {
+        href: '/silicon/onyx/model.html',
+        html: `
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-semibold text-neutral-900">RionSilicon Onyx</h2>
+            <span class="text-xs font-mono text-neutral-500">32B · #1 en el ranking</span>
           </div>
-          <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
-            <span>Hugging Face</span>
-            <a href="https://huggingface.co/OpenRion/Kryon" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 text-neutral-900 hover:text-neutral-600">OpenRion/Kryon</a>
+          <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+            Nuestro modelo más inteligente hasta la fecha, claramente por encima de Kryon y Aero en razonamiento y calidad de respuesta. Además, es el segundo más veloz de la familia.
+          </p>
+          <div class="mt-6 border border-neutral-200 rounded-lg bg-white divide-y divide-neutral-200 text-xs font-mono">
+            <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+              <span>Parámetros</span>
+              <span class="text-neutral-900">32B</span>
+            </div>
+            <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+              <span>Posición</span>
+              <span class="text-neutral-900">#1 inteligencia · #2 velocidad</span>
+            </div>
+            <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+              <span>Ficha del modelo</span>
+              <a href="/silicon/onyx/model.html" class="underline underline-offset-2 text-neutral-900 hover:text-neutral-600">/silicon/onyx/model.html</a>
+            </div>
           </div>
-          <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
-            <span>Familia</span>
-            <span class="text-neutral-900">RionSilicon</span>
+        `
+      },
+      kryon: {
+        href: '/silicon/kryon/model.html',
+        html: `
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-semibold text-neutral-900">RionSilicon Kryon</h2>
+            <span class="text-xs font-mono text-neutral-500">15B · #2 en el ranking</span>
           </div>
-        </div>
-      `,
-      upcoming: `
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-lg font-semibold text-neutral-900">Próximos RionSilicon</h2>
-          <span class="text-xs font-mono text-neutral-500">openrion/roadmap</span>
-        </div>
-        <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
-          Todos los modelos open source que desarrollemos se publicarán bajo la familia RionSilicon. Tras el lanzamiento de Kryon, trabajamos en nuevas versiones y tamaños para distintos tipos de hardware.
-        </p>
-        <div class="mt-6 border border-neutral-200 rounded-lg bg-white divide-y divide-neutral-200 text-xs font-mono">
-          <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
-            <span>RionSilicon Kryon</span>
-            <span class="text-neutral-900">Disponible</span>
+          <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+            Nuestro primer modelo propio de la familia RionSilicon. Tarda más en responder y es menos inteligente que Onyx, pero supera a Aero en capacidad general.
+          </p>
+          <div class="mt-6 border border-neutral-200 rounded-lg bg-white divide-y divide-neutral-200 text-xs font-mono">
+            <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+              <span>Parámetros</span>
+              <span class="text-neutral-900">15B</span>
+            </div>
+            <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+              <span>Posición</span>
+              <span class="text-neutral-900">#2 inteligencia · #3 velocidad</span>
+            </div>
+            <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+              <span>Hugging Face</span>
+              <a href="https://huggingface.co/OpenRion/Kryon" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 text-neutral-900 hover:text-neutral-600">OpenRion/Kryon</a>
+            </div>
+            <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+              <span>Ficha del modelo</span>
+              <a href="/silicon/kryon/model.html" class="underline underline-offset-2 text-neutral-900 hover:text-neutral-600">/silicon/kryon/model.html</a>
+            </div>
           </div>
-          <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-600">
-            <span>Nuevas variantes RionSilicon</span>
-            <span class="text-neutral-400">Planificado</span>
+        `
+      },
+      aero: {
+        href: '/silicon/aero/model.html',
+        html: `
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-semibold text-neutral-900">RionSilicon Aero</h2>
+            <span class="text-xs font-mono text-neutral-500">4B · Ultra rápido</span>
           </div>
-        </div>
-      `
+          <p class="mt-3 text-sm text-neutral-600 leading-relaxed">
+            Un modelo pequeño e inteligente diseñado para ir a máxima velocidad. Es el más rápido de los tres e incluye una versión ultra ligera para portátiles poco potentes.
+          </p>
+          <div class="mt-6 border border-neutral-200 rounded-lg bg-white divide-y divide-neutral-200 text-xs font-mono">
+            <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+              <span>Parámetros</span>
+              <span class="text-neutral-900">4B (+ versión ultra ligera)</span>
+            </div>
+            <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+              <span>Posición</span>
+              <span class="text-neutral-900">#3 inteligencia · #1 velocidad</span>
+            </div>
+            <div class="px-3.5 py-2.5 flex items-center justify-between text-neutral-800">
+              <span>Ficha del modelo</span>
+              <a href="/silicon/aero/model.html" class="underline underline-offset-2 text-neutral-900 hover:text-neutral-600">/silicon/aero/model.html</a>
+            </div>
+          </div>
+        `
+      }
     };
 
+    const previewLink = document.getElementById('preview-link');
     document.querySelectorAll('.model-switch').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.model-switch').forEach(b => {
@@ -439,21 +528,22 @@
         });
         btn.classList.add('bg-neutral-100', 'text-neutral-900', 'font-medium');
         btn.classList.remove('text-neutral-600');
-        document.getElementById('preview-content').innerHTML = previewData[btn.dataset.model];
+        const selected = previewData[btn.dataset.model];
+        document.getElementById('preview-content').innerHTML = selected.html;
+        previewLink.href = selected.href;
       });
     });
 
     // Cambio ES / EN
     const i18n = {
       es: {
-        'nav.kryon': 'RionSilicon Kryon',
         'nav.models': 'Modelos',
-        'nav.about': 'Proyecto',
+        'nav.ranking': 'Ranking',
         'nav.hf': 'Hugging Face',
         'hero.title': 'Nuestros modelos, en código abierto.',
-        'hero.desc': 'OpenRion es el proyecto donde publicamos los modelos propios de RionAI al 100% de código abierto. Todos nuestros modelos abiertos pertenecen a la familia RionSilicon, empezando por RionSilicon Kryon, ya disponible en Hugging Face.',
-        'hero.ctaPrimary': 'Ver RionSilicon Kryon',
-        'hero.ctaSecondary': 'Abrir en Hugging Face',
+        'hero.desc': 'OpenRion es el proyecto donde publicamos los modelos propios de RionAI al 100% de código abierto. La familia RionSilicon cuenta ahora con tres modelos: Onyx (32B), Kryon (15B) y Aero (4B, con versión ultra ligera).',
+        'hero.ctaPrimary': 'Ver todos los modelos',
+        'hero.ctaSecondary': 'Ver ranking',
         'preview.sidebarTitle': 'Familia RionSilicon',
         'feat.f1Title': '100% código abierto',
         'feat.f1Desc': 'Publicamos el código, los pesos y la configuración. Puedes leer cómo funciona por dentro, adaptarlo a tus datos y usarlo en tus propios proyectos.',
@@ -463,27 +553,25 @@
         'feat.f3Desc': 'Descarga el modelo y ejecútalo en tu ordenador o en tu propio servidor. Sin claves de API, sin límites de peticiones y sin enviar tus datos fuera.',
         'models.eyebrow': 'Catálogo',
         'models.title': 'Todos los modelos',
-        'models.desc': 'Todos los modelos abiertos publicados bajo OpenRion pertenecen a la serie RionSilicon. Selecciona cualquier modelo para ver su ficha completa o abrirlo en Hugging Face.',
-        'models.kryonDesc': 'Primer modelo de código abierto de la familia RionSilicon. Diseñado para ejecutarse en local en tareas de texto, razonamiento y código.',
+        'models.desc': 'Todos los modelos abiertos publicados bajo OpenRion pertenecen a la serie RionSilicon, ordenados según nuestro ranking interno de capacidad.',
+        'models.onyxTag': 'El más inteligente',
+        'models.onyxDesc': 'Mucho más inteligente que Kryon y Aero, y el segundo más rápido de toda la familia. Pensado para tareas exigentes de razonamiento, código y análisis.',
+        'models.kryonDesc': 'Nuestro primer modelo de la familia RionSilicon. Tarda más en responder y está por debajo de Onyx en inteligencia, pero supera a Aero en capacidad general.',
+        'models.aeroTag': 'Ultra rápido · + versión ultra ligera',
+        'models.aeroDesc': 'Modelo pequeño e inteligente, el más rápido de los tres. Incluye además una versión ultra ligera pensada específicamente para funcionar en portátiles poco potentes.',
         'models.viewInfo': 'Ver información',
-        'models.nextTitle': 'Próximos modelos RionSilicon',
-        'models.nextBadge': 'Planificado',
-        'models.nextDesc': 'Nuevas versiones y tamaños de la familia RionSilicon que iremos incorporando a este catálogo conforme los entrenemos y evaluemos.',
-        'kryon.eyebrow': 'Lanzamiento inaugural',
-        'kryon.p1': 'Kryon es el primer modelo que publicamos en OpenRion. Es el punto de partida de la familia RionSilicon y está disponible en Hugging Face para descargarlo, probarlo y construir encima.',
-        'kryon.cta': 'Ir a la ficha de Kryon',
-        'about.title': 'Parte de RionAI, abierto a todos',
-        'about.desc': 'OpenRion nace del mismo equipo detrás de RionAI, con el objetivo de compartir nuestros propios modelos de forma abierta y verificable.'
+        'ranking.eyebrow': 'Comparativa',
+        'ranking.title': 'Ranking de la familia RionSilicon',
+        'ranking.desc': 'Cómo se comparan Onyx, Kryon y Aero en inteligencia, velocidad y requisitos de equipo para ayudarte a elegir cuál descargar.'
       },
       en: {
-        'nav.kryon': 'RionSilicon Kryon',
         'nav.models': 'Models',
-        'nav.about': 'Project',
+        'nav.ranking': 'Ranking',
         'nav.hf': 'Hugging Face',
         'hero.title': 'Our own models, fully open source.',
-        'hero.desc': 'OpenRion is where we publish RionAI’s own models 100% open source. Every open model belongs to the RionSilicon family, starting with RionSilicon Kryon, now available on Hugging Face.',
-        'hero.ctaPrimary': 'View RionSilicon Kryon',
-        'hero.ctaSecondary': 'Open on Hugging Face',
+        'hero.desc': 'OpenRion is where we publish RionAI’s own models 100% open source. The RionSilicon family now includes three models: Onyx (32B), Kryon (15B), and Aero (4B, with an ultra-light version).',
+        'hero.ctaPrimary': 'View all models',
+        'hero.ctaSecondary': 'View ranking',
         'preview.sidebarTitle': 'RionSilicon Family',
         'feat.f1Title': '100% open source',
         'feat.f1Desc': 'We publish the code, weights, and configuration. You can inspect how it works, adapt it to your data, and use it in your own projects.',
@@ -493,17 +581,16 @@
         'feat.f3Desc': 'Download and run it on your own computer or server. No API keys, no limits, and nothing leaves your machine.',
         'models.eyebrow': 'Catalog',
         'models.title': 'All models',
-        'models.desc': 'Every open model published under OpenRion belongs to the RionSilicon series. Select any model to view its full details or open it on Hugging Face.',
-        'models.kryonDesc': 'First open-source model in the RionSilicon family. Built to run locally for text, reasoning, and code tasks.',
+        'models.desc': 'Every open model published under OpenRion belongs to the RionSilicon series, ordered by our internal capability ranking.',
+        'models.onyxTag': 'Smartest',
+        'models.onyxDesc': 'Far smarter than both Kryon and Aero, and the second fastest in the family. Built for demanding reasoning, code, and analysis tasks.',
+        'models.kryonDesc': 'Our first model in the RionSilicon family. Slower to respond and below Onyx in intelligence, but ahead of Aero in overall capability.',
+        'models.aeroTag': 'Ultra fast · + ultra-light version',
+        'models.aeroDesc': 'Small and smart model, the fastest of the three. Also includes an ultra-light version specifically made to run on low-end laptops.',
         'models.viewInfo': 'View details',
-        'models.nextTitle': 'Upcoming RionSilicon models',
-        'models.nextBadge': 'Planned',
-        'models.nextDesc': 'New versions and sizes in the RionSilicon family that will be added to this catalog as we train and evaluate them.',
-        'kryon.eyebrow': 'First release',
-        'kryon.p1': 'Kryon is the first model we released on OpenRion. It starts the RionSilicon family and is available on Hugging Face to download, test, and build on top of.',
-        'kryon.cta': 'Go to Kryon page',
-        'about.title': 'Built by RionAI, open to everyone',
-        'about.desc': 'OpenRion comes from the same team behind RionAI, focused on releasing our own models openly.'
+        'ranking.eyebrow': 'Comparison',
+        'ranking.title': 'RionSilicon family ranking',
+        'ranking.desc': 'How Onyx, Kryon, and Aero compare in intelligence, speed, and hardware requirements so you can pick the right one.'
       }
     };
 
