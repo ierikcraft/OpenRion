@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RionSilicon Aero (4B) — OpenRion</title>
+  <meta name="description" content="Información oficial de RionSilicon Aero (4B), el modelo pequeño, inteligente y ultra rápido de OpenRion, con versión ultra ligera para portátiles poco potentes." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografía limpia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #ffffff;
+      color: #111111;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#111111] antialiased selection:bg-neutral-900 selection:text-white">
+
+  <!-- Navegación -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-neutral-200">
+    <div class="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between gap-4">
+
+      <a href="/" class="flex items-center gap-2.5 shrink-0">
+        <span class="font-semibold text-[15px] tracking-tight text-neutral-900">OpenRion</span>
+        <span class="text-xs text-neutral-500 hidden sm:inline">Open Source</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-[13.5px] text-neutral-600">
+        <a href="/#modelos" class="hover:text-neutral-900 transition-colors" data-i18n="nav.models">Modelos</a>
+        <a href="/#ranking" class="hover:text-neutral-900 transition-colors" data-i18n="nav.ranking">Ranking</a>
+        <a href="#ficha" class="hover:text-neutral-900 transition-colors" data-i18n="nav.specs">Ficha</a>
+        <a href="#uso" class="hover:text-neutral-900 transition-colors" data-i18n="nav.usage">Uso</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="lang-btn" type="button" class="px-2.5 py-1.5 text-xs font-medium text-neutral-600 hover:text-neutral-900 rounded-lg hover:bg-neutral-100 transition-colors">
+          ES
+        </button>
+        <a href="https://huggingface.co/OpenRion/Aero" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-neutral-900 text-white text-[13px] font-medium hover:bg-neutral-800 transition-colors">
+          Hugging Face
+        </a>
+        <button id="menu-btn" type="button" class="md:hidden p-2 text-neutral-600 hover:text-neutral-900 rounded-lg hover:bg-neutral-100" aria-label="Menú">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="hidden md:hidden border-t border-neutral-200 bg-white px-5 py-3 space-y-2 text-sm text-neutral-700">
+      <a href="/#modelos" class="block py-1" data-i18n="nav.models">Modelos</a>
+      <a href="/#ranking" class="block py-1" data-i18n="nav.ranking">Ranking</a>
+      <a href="#ficha" class="block py-1" data-i18n="nav.specs">Ficha</a>
+      <a href="#uso" class="block py-1" data-i18n="nav.usage">Uso</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Cabecera del modelo -->
+    <section class="max-w-5xl mx-auto px-5 pt-12 sm:pt-16 pb-14">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-neutral-500 mb-6">
+        <a href="/" class="hover:text-neutral-900 transition-colors">OpenRion</a>
+        <span>/</span>
+        <a href="/#modelos" class="hover:text-neutral-900 transition-colors">RionSilicon</a>
+        <span>/</span>
+        <span class="text-neutral-900 font-medium">Aero</span>
+      </nav>
+
+      <div class="max-w-2xl">
+        <div class="flex flex-wrap items-center gap-2.5 mb-3">
+          <span class="text-xs px-2 py-0.5 rounded bg-neutral-900 text-white" data-i18n="hero.badge">Ultra rápido</span>
+          <span class="text-xs px-2 py-0.5 rounded bg-neutral-100 text-neutral-700 border border-neutral-200 font-mono">4B + Ultra ligera</span>
+          <span class="text-xs font-mono text-neutral-500">OpenRion/Aero</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.1]">
+          RionSilicon Aero
+        </h1>
+
+        <p class="mt-4 text-base sm:text-[17px] text-neutral-600 leading-relaxed" data-i18n="hero.desc">
+          Un modelo pequeño e inteligente de 4B de parámetros. Es el más rápido de toda la familia RionSilicon y cuenta además con una versión ultra ligera pensada para funcionar en portátiles poco potentes.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="https://huggingface.co/OpenRion/Aero" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-neutral-900 text-white text-sm font-medium hover:bg-neutral-800 transition-colors" data-i18n="hero.ctaHf">
+            Abrir en Hugging Face
+          </a>
+          <button id="copy-id-btn" type="button" class="px-4 py-2.5 rounded-lg border border-neutral-300 text-neutral-800 text-sm font-mono hover:bg-neutral-50 transition-colors">
+            OpenRion/Aero
+          </button>
+          <span id="copy-id-feedback" class="text-xs text-neutral-500 opacity-0 transition-opacity" aria-live="polite">Copiado</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ficha técnica -->
+    <section id="ficha" class="border-t border-neutral-200">
+      <div class="max-w-5xl mx-auto px-5 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5">
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-900" data-i18n="specs.title">
+              Sobre RionSilicon Aero
+            </h2>
+            <p class="mt-4 text-sm sm:text-[15px] text-neutral-600 leading-relaxed" data-i18n="specs.p1">
+              RionSilicon Aero (4B) prioriza la velocidad y el bajo consumo de recursos sin perder utilidad en el día a día.
+            </p>
+            <p class="mt-3 text-sm sm:text-[15px] text-neutral-600 leading-relaxed" data-i18n="specs.p2">
+              Aunque está por debajo de Onyx y Kryon en capacidad de razonamiento complejo, es con diferencia el modelo más rápido de los tres.
+            </p>
+            <p class="mt-3 text-sm sm:text-[15px] text-neutral-600 leading-relaxed" data-i18n="specs.p3">
+              Además de la edición estándar de 4B, incluye una versión ultra ligera diseñada específicamente para portátiles antiguos o con poca memoria RAM.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 border border-neutral-200 rounded-xl overflow-hidden bg-white">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm border-collapse">
+                <thead>
+                  <tr class="border-b border-neutral-200 bg-neutral-50 text-xs text-neutral-500">
+                    <th class="py-3 px-4 font-medium" data-i18n="specs.colField">Campo</th>
+                    <th class="py-3 px-4 font-medium text-neutral-900" data-i18n="specs.colValue">Detalle</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-neutral-200 text-neutral-700">
+                  <tr>
+                    <td class="py-3 px-4 text-neutral-500">Nombre</td>
+                    <td class="py-3 px-4 font-medium text-neutral-900">RionSilicon Aero</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 text-neutral-500">Parámetros</td>
+                    <td class="py-3 px-4 font-mono text-xs text-neutral-900">4B</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 text-neutral-500">Ediciones</td>
+                    <td class="py-3 px-4">Estándar (4B) y versión ultra ligera para portátiles modestos</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 text-neutral-500">Ranking RionSilicon</td>
+                    <td class="py-3 px-4 font-medium text-neutral-900">#1 en velocidad (ultra rápido) · #3 en inteligencia</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 text-neutral-500">Identificador</td>
+                    <td class="py-3 px-4 font-mono text-xs text-neutral-900">OpenRion/Aero</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 text-neutral-500">Código abierto</td>
+                    <td class="py-3 px-4">100% Open Source</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 text-neutral-500">Repositorio oficial</td>
+                    <td class="py-3 px-4">
+                      <a href="https://huggingface.co/OpenRion/Aero" target="_blank" rel="noopener noreferrer" class="font-mono text-xs underline underline-offset-2 text-neutral-900 hover:text-neutral-600">
+                        https://huggingface.co/OpenRion/Aero
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Descarga y uso -->
+    <section id="uso" class="border-t border-neutral-200 bg-neutral-50/50">
+      <div class="max-w-5xl mx-auto px-5 py-16">
+        <div class="max-w-xl mb-8">
+          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-900" data-i18n="usage.title">
+            Descargar y ejecutar
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-[15px] text-neutral-600 leading-relaxed" data-i18n="usage.desc">
+            Descarga RionSilicon Aero o su versión ultra ligera directamente desde Hugging Face usando OpenRion/Aero.
+          </p>
+        </div>
+
+        <div class="border border-neutral-200 rounded-xl bg-white overflow-hidden">
+          <div class="border-b border-neutral-200 px-4 py-2.5 flex items-center justify-between gap-2 bg-neutral-50">
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-tab="cli" class="code-tab px-3 py-1 rounded-md text-xs font-medium bg-neutral-900 text-white">
+                Hugging Face CLI
+              </button>
+              <button type="button" data-tab="python" class="code-tab px-3 py-1 rounded-md text-xs font-medium text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60">
+                Python (transformers)
+              </button>
+              <button type="button" data-tab="git" class="code-tab px-3 py-1 rounded-md text-xs font-medium text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60">
+                Git LFS
+              </button>
+            </div>
+            <button id="copy-code-btn" type="button" class="text-xs font-medium text-neutral-600 hover:text-neutral-900 px-2.5 py-1 rounded hover:bg-neutral-200/60 transition-colors">
+              Copiar
+            </button>
+          </div>
+
+          <div class="p-5 overflow-x-auto">
+            <pre id="code-block" class="font-mono text-[13px] leading-relaxed text-neutral-900"><code>pip install -U huggingface_hub
+huggingface-cli download OpenRion/Aero</code></pre>
+          </div>
+        </div>
+
+        <p class="mt-4 text-xs text-neutral-500" data-i18n="usage.note">
+          Consulta siempre los archivos y la edición ultra ligera en
+          <a href="https://huggingface.co/OpenRion/Aero" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 text-neutral-800">huggingface.co/OpenRion/Aero</a>.
+        </p>
+
+        <div class="mt-14 pt-8 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4">
+          <a href="/#modelos" class="text-sm font-medium text-neutral-700 hover:text-neutral-900">
+            ← <span data-i18n="back">Volver a todos los modelos</span>
+          </a>
+          <div class="flex items-center gap-4 text-sm">
+            <a href="/silicon/onyx/model.html" class="text-neutral-600 hover:text-neutral-900">Ver Onyx (32B)</a>
+            <a href="/silicon/kryon/model.html" class="text-neutral-600 hover:text-neutral-900">Ver Kryon (15B)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-neutral-200 bg-white">
+    <div class="max-w-5xl mx-auto px-5 py-12">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">
+        <div class="col-span-2 sm:col-span-1">
+          <a href="/" class="font-semibold text-neutral-900">OpenRion</a>
+          <p class="mt-2.5 text-xs text-neutral-500 leading-relaxed">
+            Modelos 100% código abierto de RionAI. Familia RionSilicon.
+          </p>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold text-neutral-900 mb-3">Modelos</p>
+          <ul class="space-y-2 text-xs text-neutral-600">
+            <li><a href="/silicon/onyx/model.html" class="hover:text-neutral-900">RionSilicon Onyx (32B)</a></li>
+            <li><a href="/silicon/kryon/model.html" class="hover:text-neutral-900">RionSilicon Kryon (15B)</a></li>
+            <li><a href="/silicon/aero/model.html" class="hover:text-neutral-900">RionSilicon Aero (4B)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold text-neutral-900 mb-3">RionAI</p>
+          <ul class="space-y-2 text-xs text-neutral-600">
+            <li><a href="https://rionai.xyz" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-900">rionai.xyz</a></li>
+            <li><a href="https://open.rionai.xyz" class="hover:text-neutral-900">open.rionai.xyz</a></li>
+            <li><a href="https://rionai.xyz/blog/" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-900">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold text-neutral-900 mb-3">Repositorios</p>
+          <ul class="space-y-2 text-xs text-neutral-600">
+            <li><a href="https://huggingface.co/OpenRion/Aero" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-900">Hugging Face</a></li>
+            <li><a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-900">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-neutral-200 flex flex-col sm:flex-row justify-between gap-2 text-xs text-neutral-500">
+        <span>© 2026 OpenRion · RionAI</span>
+        <span>RionSilicon Aero · 4B · Open Source</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Función segura de copiado compatible con iframes
+    function copyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        // Ignorar si falla
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Menú móvil
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    menuBtn.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileNav.classList.add('hidden'));
+    });
+
+    // Copiar identificador
+    const copyIdBtn = document.getElementById('copy-id-btn');
+    const copyIdFeedback = document.getElementById('copy-id-feedback');
+    copyIdBtn.addEventListener('click', () => {
+      copyText('OpenRion/Aero');
+      copyIdFeedback.classList.remove('opacity-0');
+      setTimeout(() => copyIdFeedback.classList.add('opacity-0'), 1600);
+    });
+
+    // Pestañas de código
+    const snippets = {
+      cli: `pip install -U huggingface_hub\nhuggingface-cli download OpenRion/Aero`,
+      python: `from transformers import AutoTokenizer, AutoModelForCausalLM\n\nmodel_id = "OpenRion/Aero"\ntokenizer = AutoTokenizer.from_pretrained(model_id)\nmodel = AutoModelForCausalLM.from_pretrained(model_id)`,
+      git: `git lfs install\ngit clone https://huggingface.co/OpenRion/Aero`
+    };
+
+    let currentTab = 'cli';
+    const codeBlock = document.getElementById('code-block');
+    const copyCodeBtn = document.getElementById('copy-code-btn');
+
+    document.querySelectorAll('.code-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        currentTab = tab.dataset.tab;
+        document.querySelectorAll('.code-tab').forEach(t => {
+          t.classList.remove('bg-neutral-900', 'text-white');
+          t.classList.add('text-neutral-600');
+        });
+        tab.classList.add('bg-neutral-900', 'text-white');
+        tab.classList.remove('text-neutral-600');
+        codeBlock.textContent = snippets[currentTab];
+      });
+    });
+
+    copyCodeBtn.addEventListener('click', () => {
+      copyText(snippets[currentTab]);
+      const prev = copyCodeBtn.textContent;
+      copyCodeBtn.textContent = lang === 'es' ? 'Copiado' : 'Copied';
+      setTimeout(() => {
+        copyCodeBtn.textContent = prev;
+      }, 1600);
+    });
+
+    // Cambio ES / EN
+    const i18n = {
+      es: {
+        'nav.models': 'Modelos',
+        'nav.ranking': 'Ranking',
+        'nav.specs': 'Ficha',
+        'nav.usage': 'Uso',
+        'hero.badge': 'Ultra rápido',
+        'hero.desc': 'Un modelo pequeño e inteligente de 4B de parámetros. Es el más rápido de toda la familia RionSilicon y cuenta además con una versión ultra ligera pensada para funcionar en portátiles poco potentes.',
+        'hero.ctaHf': 'Abrir en Hugging Face',
+        'specs.title': 'Sobre RionSilicon Aero',
+        'specs.p1': 'RionSilicon Aero (4B) prioriza la velocidad y el bajo consumo de recursos sin perder utilidad en el día a día.',
+        'specs.p2': 'Aunque está por debajo de Onyx y Kryon en capacidad de razonamiento complejo, es con diferencia el modelo más rápido de los tres.',
+        'specs.p3': 'Además de la edición estándar de 4B, incluye una versión ultra ligera diseñada específicamente para portátiles antiguos o con poca memoria RAM.',
+        'specs.colField': 'Campo',
+        'specs.colValue': 'Detalle',
+        'usage.title': 'Descargar y ejecutar',
+        'usage.desc': 'Descarga RionSilicon Aero o su versión ultra ligera directamente desde Hugging Face usando OpenRion/Aero.',
+        'back': 'Volver a todos los modelos'
+      },
+      en: {
+        'nav.models': 'Models',
+        'nav.ranking': 'Ranking',
+        'nav.specs': 'Specs',
+        'nav.usage': 'Usage',
+        'hero.badge': 'Ultra fast',
+        'hero.desc': 'A small, smart 4B-parameter model. It is the fastest in the entire RionSilicon family and also comes with an ultra-light version built to run on low-end laptops.',
+        'hero.ctaHf': 'Open on Hugging Face',
+        'specs.title': 'About RionSilicon Aero',
+        'specs.p1': 'RionSilicon Aero (4B) prioritizes speed and low resource usage while staying practical for everyday tasks.',
+        'specs.p2': 'While it ranks below Onyx and Kryon on complex reasoning, it is by far the fastest of the three models.',
+        'specs.p3': 'Alongside the standard 4B edition, it includes an ultra-light version specifically made for older or low-RAM laptops.',
+        'specs.colField': 'Field',
+        'specs.colValue': 'Detail',
+        'usage.title': 'Download and run',
+        'usage.desc': 'Download RionSilicon Aero or its ultra-light edition directly from Hugging Face using OpenRion/Aero.',
+        'back': 'Back to all models'
+      }
+    };
+
+    let lang = 'es';
+    const langBtn = document.getElementById('lang-btn');
+    langBtn.addEventListener('click', () => {
+      lang = lang === 'es' ? 'en' : 'es';
+      langBtn.textContent = lang.toUpperCase();
+      document.documentElement.lang = lang;
+      copyCodeBtn.textContent = lang === 'es' ? 'Copiar' : 'Copy';
+      copyIdFeedback.textContent = lang === 'es' ? 'Copiado' : 'Copied';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (i18n[lang][k]) el.textContent = i18n[lang][k];
+      });
+    });
+  </script>
+</body>
+</html>
